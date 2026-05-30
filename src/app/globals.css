@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --color-orange: #ff5722;
+  --color-blue: #00e5ff;
+  --color-green: #39ff14;
+  --color-dark-bg: #07080a;
+  --color-graphite: #12141a;
+  --color-glass-bg: rgba(18, 20, 26, 0.65);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  
+  --glow-orange: 0 0 15px rgba(255, 87, 34, 0.4);
+  --glow-blue: 0 0 15px rgba(0, 229, 255, 0.4);
+  --glow-green: 0 0 15px rgba(57, 255, 20, 0.4);
+}
+
+body {
+  background-color: var(--color-dark-bg);
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Utilities */
+.glass-panel {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.mini-glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glow-orange-shadow {
+  box-shadow: var(--glow-orange);
+}
+
+.glow-blue-shadow {
+  box-shadow: var(--glow-blue);
+}
+
+.glow-green-shadow {
+  box-shadow: var(--glow-green);
+}
+
+/* Animation utilities */
+.float-drift {
+  animation: floatDrift 6s ease-in-out infinite alternate;
+}
+
+.float-drift-delayed {
+  animation: floatDrift 8s ease-in-out -2s infinite alternate;
+}
+
+@keyframes floatDrift {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(0.5deg); }
+  100% { transform: translateY(4px) rotate(-0.5deg); }
+}
+
+@keyframes screenShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px) rotate(-1deg); }
+  40%, 80% { transform: translateX(8px) rotate(1deg); }
+}
+
+.shake-animation {
+  animation: screenShake 0.4s ease-out;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes scrollLog {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
